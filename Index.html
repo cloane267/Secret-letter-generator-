@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secret Letter Generator (A–H)</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    button { padding: 10px 15px; font-size: 16px; }
+    .link { margin: 8px 0; }
+  </style>
+</head>
+<body>
+
+<h2>Secret Letter Generator (A–H)</h2>
+
+<button onclick="generate()">Generate Secret Links</button>
+
+<div id="output"></div>
+
+<script>
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+function generate() {
+  const letters = ["A","B","C","D","E","F","G","H"];
+  shuffle(letters);
+
+  const output = document.getElementById("output");
+  output.innerHTML = "";
+
+  letters.forEach(letter => {
+    const token = Math.random().toString(36).substring(2, 10);
+    const url = `${location.origin}${location.pathname}?key=${token}&letter=${letter}`;
+
+    const div = document.createElement("div");
+    div.className = "link";
+    div.innerHTML = `Secret link: <a href="${url}" target="_blank">${url}</a>`;
+    output.appendChild(div);
+  });
+}
+
+const params = new URLSearchParams(window.location.search);
+const letter = params.get("letter");
+
+if (letter) {
+  document.body.innerHTML = `<h1>Your secret letter is:</h1><h2>${letter}</h2>`;
+}
+</script>
+
+</body>
+</html>
